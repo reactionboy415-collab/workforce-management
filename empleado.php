@@ -71,7 +71,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ? t('clock_in_success')
                 : t('clock_out_success');
         } catch (Throwable $e) {
-            $message = $e->getMessage();
+            if ($e instanceof RuntimeException) {
+                $message = $e->getMessage();
+            } else {
+                error_log($e);
+                $message = t('generic_error_message');
+            }
             $messageType = 'error';
         }
     }
