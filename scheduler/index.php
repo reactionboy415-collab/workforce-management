@@ -74,19 +74,13 @@ if ($selectedEmp) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= t('scheduler_panel') ?></title>
     <link rel="stylesheet" href="../assets/style.css">
-    <style>
-        .schedule-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 20px; }
-        .day-card { border: 1px solid #ddd; padding: 10px; border-radius: 8px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.05);}
-        .day-card h4 { margin-top: 0; text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 5px; font-size: 0.9rem;}
-        .off-check { margin-top: 10px; text-align: center; font-weight: bold; color: var(--danger); font-size: 0.9rem;}
-    </style>
 </head>
 <body>
 <header>
     <div class="header-content">
         <div class="logo"><span>📅</span><span><?= t('scheduler_panel') ?></span></div>
         <div class="actions">
-            <span class="role-badge">Scheduler: <?= e($_SESSION['scheduler_email']) ?></span>
+            <span class="role-badge"><?= t('role_scheduler') ?>: <?= e($_SESSION['scheduler_email']) ?></span>
             <?= langSwitcher() ?>
             <a class="logout-link" href="logout.php"><?= t('logout') ?></a>
         </div>
@@ -95,10 +89,10 @@ if ($selectedEmp) {
 <div class="container">
     <?php if ($message): ?><div class="alert alert-success"><?= e($message) ?></div><?php endif; ?>
 
-    <div class="card" style="border-left: 4px solid var(--primary);">
+    <div class="card card-accent">
         <h2><?= t('select_week_employee') ?></h2>
-        <form method="get" class="filters" style="display: flex; gap: 15px; align-items: flex-end;">
-            <div style="flex: 1;">
+        <form method="get" class="filters">
+            <div>
                 <label><?= t('employee') ?></label>
                 <select name="employee_name" onchange="this.form.submit()">
                     <?php foreach ($employees as $emp): ?>
@@ -106,7 +100,7 @@ if ($selectedEmp) {
                     <?php endforeach; ?>
                 </select>
             </div>
-            <div style="flex: 1;">
+            <div>
                 <label><?= t('any_date_in_week') ?></label>
                 <input type="date" name="week_date" value="<?= e($selectedDate) ?>" onchange="this.form.submit()">
             </div>
@@ -130,14 +124,14 @@ if ($selectedEmp) {
                     $isOff = $data ? $data['is_off'] : 0;
                 ?>
                 <div class="day-card <?= $isOff ? 'disabled-card' : '' ?>">
-                    <h4><?= $days[$i] ?><br><small style="color:gray;"><?= $currentDate ?></small></h4>
-                    <input type="hidden" name="dates[<?= $i ?>]" value="<?= $currentDate ?>">
-                    <div class="form-group" style="margin-bottom: 5px;">
-                        <label style="font-size: 0.8rem;"><?= t('clock_in') ?></label>
+                    <h4><?= $days[$i] ?><br><small><?= $currentDate ?></small></h4>
+                    <input type="hidden" name="dates[<?= $i ?>]" value="<?= e($currentDate) ?>">
+                    <div class="form-group">
+                        <label><?= t('clock_in') ?></label>
                         <input type="time" name="starts[<?= $i ?>]" value="<?= e($startVal) ?>" <?= $isOff ? 'disabled' : '' ?>>
                     </div>
-                    <div class="form-group" style="margin-bottom: 5px;">
-                        <label style="font-size: 0.8rem;"><?= t('clock_out') ?></label>
+                    <div class="form-group">
+                        <label><?= t('clock_out') ?></label>
                         <input type="time" name="ends[<?= $i ?>]" value="<?= e($endVal) ?>" <?= $isOff ? 'disabled' : '' ?>>
                     </div>
                     <div class="off-check">
@@ -146,8 +140,8 @@ if ($selectedEmp) {
                 </div>
                 <?php endfor; ?>
             </div>
-            <div style="margin-top: 20px; text-align: right;">
-                <button type="submit" class="btn btn-success" style="padding: 10px 30px;">💾 <?= t('save_weekly_schedule') ?></button>
+            <div class="form-actions">
+                <button type="submit" class="btn btn-success btn-save">💾 <?= t('save_weekly_schedule') ?></button>
             </div>
         </form>
     </div>
