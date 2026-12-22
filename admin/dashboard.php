@@ -30,7 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
         $messageEmp = sprintf(t('employee_created'), $name);
     } catch (Throwable $e) {
-        $messageEmp = $e->getMessage();
+        if ($e instanceof RuntimeException) {
+            $messageEmp = $e->getMessage();
+        } else {
+            error_log($e);
+            $messageEmp = t('generic_error_message');
+        }
         $messageEmpType = 'error';
     }
 }
